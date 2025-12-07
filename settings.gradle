@@ -1,0 +1,7 @@
+rootProject.name = "nexus_api_v4"
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+}

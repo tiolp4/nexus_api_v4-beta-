@@ -1,0 +1,64 @@
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.2.21'
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.2.21'
+    id 'io.ktor.plugin' version '3.3.2'
+}
+
+group "com.example"
+version "0.0.1"
+
+def exposed_version = project.property("exposed_version")
+def h2_version = project.property("h2_version")
+def kotlin_version = project.property("kotlin_version")
+def logback_version = project.property("logback_version")
+def postgres_version = project.property("postgres_version")
+
+application {
+    mainClass = "io.ktor.server.netty.EngineMain"
+}
+repositories {
+    mavenCentral()
+}
+
+
+
+dependencies {
+    implementation("io.ktor:ktor-server-websockets:$ktor_version")
+
+    implementation "io.ktor:ktor-server-auth-jwt:$ktor_version"
+    implementation "io.ktor:ktor-server-auth:$ktor_version"
+    implementation "org.jetbrains.kotlinx:kotlinx-datetime:0.4.0"
+    implementation("org.jetbrains.exposed:exposed-java-time:$exposed_version")
+    implementation "io.ktor:ktor-server-conditional-headers"
+    implementation "io.ktor:ktor-server-cors"
+    implementation "org.mindrot:jbcrypt:0.4"
+    implementation "com.auth0:java-jwt:4.4.0"
+    implementation "io.ktor:ktor-server-default-headers"
+    implementation "io.ktor:ktor-server-call-logging"
+    implementation "io.ktor:ktor-server-core"
+    implementation "io.ktor:ktor-server-content-negotiation"
+    implementation "io.ktor:ktor-serialization-kotlinx-json"
+    implementation "org.postgresql:postgresql:$postgres_version"
+    implementation "com.h2database:h2:$h2_version"
+    implementation "org.jetbrains.exposed:exposed-core:$exposed_version"
+    implementation "org.jetbrains.exposed:exposed-jdbc:$exposed_version"
+    implementation "io.ktor:ktor-server-host-common"
+    implementation "io.ktor:ktor-server-status-pages"
+    implementation "io.ktor:ktor-server-netty"
+    implementation "ch.qos.logback:logback-classic:$logback_version"
+    testImplementation "io.ktor:ktor-server-test-host"
+    testImplementation "org.jetbrains.kotlin:kotlin-test-junit:$kotlin_version"
+
+}
+
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
